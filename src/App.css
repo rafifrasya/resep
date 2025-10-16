@@ -1,170 +1,144 @@
-/* --- GLOBAL STYLE --- */
-body {
-  background: linear-gradient(180deg, #0f0f0f 0%, #1d1d1d 100%);
-  color: #f5f5f5;
-  font-family: 'Poppins', sans-serif;
+/* === RESET DASAR === */
+* {
   margin: 0;
   padding: 0;
-  overflow-x: hidden;
+  box-sizing: border-box;
 }
 
-/* --- HEADER --- */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle at top, #1a1a1a, #0d0d0d);
+  color: #f5f5f5;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* === HEADER === */
 .header {
+  background: linear-gradient(90deg, #ffb347, #ffcc33);
+  color: #1b1b1b;
+  border-radius: 20px;
+  padding: 24px 40px;
+  box-shadow: 0 6px 15px rgba(255, 193, 7, 0.3);
   text-align: center;
-  padding: 3rem 1rem;
-  background: linear-gradient(90deg, #ffcc70, #ff7b00);
-  color: #1e1e1e;
-  border-bottom-left-radius: 40px;
-  border-bottom-right-radius: 40px;
-  box-shadow: 0 4px 30px rgba(255, 204, 112, 0.3);
+  margin: 40px auto 20px;
+  width: 90%;
+  max-width: 800px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.header:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 18px rgba(255, 193, 7, 0.4);
 }
 
 .header h1 {
-  font-size: 2.5rem;
-  font-weight: 800;
-  margin: 0 0 0.5rem;
+  font-size: 1.8rem;
+  font-weight: 700;
 }
 
 .header p {
-  font-size: 1.1rem;
-  opacity: 0.9;
+  font-size: 1rem;
+  margin-top: 8px;
+  color: #333;
 }
 
-/* --- CONTAINER --- */
-.app-container {
-  max-width: 1100px;
-  margin: 3rem auto;
-  padding: 1rem;
-}
-
-/* --- GRID LIST --- */
-.recipe-list {
+/* === CONTAINER RESEP === */
+.recipes-container {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 2.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  padding: 20px 40px;
   justify-items: center;
 }
 
-/* --- CARD RESEP --- */
-.recipe-card {
-  background: #242424;
-  border-radius: 20px;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+/* === KARTU RESEP === */
+.card {
+  background-color: #1e1e1e;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
   overflow: hidden;
   width: 100%;
-  max-width: 350px;
+  max-width: 320px;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
-  animation: fadeInUp 0.7s ease forwards;
-  cursor: pointer;
 }
 
-.recipe-card:hover {
-  transform: translateY(-10px) scale(1.03);
-  box-shadow: 0 10px 40px rgba(255, 204, 112, 0.2);
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px rgba(255, 165, 0, 0.3);
 }
 
-/* --- GAMBAR --- */
-.image-container {
-  overflow: hidden;
-  height: 220px;
-}
-
-.image-container img {
+.card img {
   width: 100%;
-  height: 100%;
+  height: 180px;
   object-fit: cover;
-  transition: transform 0.4s ease;
+  border-bottom: 1px solid #2c2c2c;
 }
 
-.recipe-card:hover img {
-  transform: scale(1.1);
+.card-content {
+  padding: 16px 18px;
 }
 
-/* --- INFO DALAM CARD --- */
-.recipe-info {
-  padding: 1.5rem;
-  text-align: left;
+.card-content h2 {
+  color: #ffcc33;
+  font-size: 1.2rem;
+  margin-bottom: 6px;
 }
 
-.recipe-info h2 {
-  font-size: 1.4rem;
-  color: #ffcc70;
-  margin-bottom: 0.5rem;
-}
-
-.recipe-info p {
-  font-size: 0.95rem;
+.card-content p {
   color: #cfcfcf;
-  margin-bottom: 1rem;
-  min-height: 50px;
+  font-size: 0.9rem;
+  margin-bottom: 12px;
 }
 
-/* --- BAHAN-BAHAN --- */
-.recipe-info h3 {
-  color: #ffcc70;
-  font-size: 1rem;
-  margin-bottom: 0.5rem;
+/* === LABEL BAHAN === */
+.bahan-container {
+  margin-top: 8px;
 }
 
-.recipe-info ul {
-  list-style: none;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+.bahan {
+  display: inline-block;
+  background-color: #2c2c2c;
+  color: #f0f0f0;
+  padding: 6px 12px;
+  border-radius: 12px;
+  margin: 4px;
+  font-size: 0.8rem;
+  transition: background-color 0.2s, color 0.2s;
 }
 
-.recipe-info ul li {
-  background-color: #333;
-  padding: 0.4rem 0.8rem;
-  border-radius: 10px;
-  font-size: 0.85rem;
-  transition: background 0.3s, color 0.3s;
+.bahan:hover {
+  background-color: #ff9800;
+  color: #121212;
 }
 
-.recipe-info ul li:hover {
-  background-color: #ffcc70;
-  color: #1e1e1e;
-}
-
-/* --- FOOTER --- */
+/* === FOOTER === */
 .footer {
   text-align: center;
-  padding: 2rem 1rem;
-  background-color: #111;
-  color: #999;
-  font-size: 0.9rem;
+  color: #777;
+  font-size: 0.8rem;
+  padding: 20px;
   border-top: 1px solid #222;
-  margin-top: 3rem;
+  margin-top: 40px;
 }
 
-.footer p {
-  margin: 0;
-}
-
-/* --- ANIMASI --- */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* --- RESPONSIVE --- */
+/* === RESPONSIVE === */
 @media (max-width: 600px) {
-  .header h1 {
-    font-size: 1.8rem;
-  }
-
-  .recipe-info {
-    padding: 1rem;
-  }
-
-  .recipe-info p {
+  .header {
+    padding: 18px 20px;
     font-size: 0.9rem;
+  }
+
+  .header h1 {
+    font-size: 1.4rem;
+  }
+
+  .recipes-container {
+    grid-template-columns: 1fr;
+    padding: 10px;
+  }
+
+  .card {
+    max-width: 90%;
   }
 }

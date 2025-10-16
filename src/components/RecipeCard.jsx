@@ -1,23 +1,20 @@
-function RecipeCard({ recipe }) {
+const RecipeCard = ({ nama, deskripsi, imageUrl, bahan }) => {
   return (
-    <div className="recipe-card">
-      <div className="image-container">
-        <img src={recipe.imageUrl} alt={recipe.nama} />
-      </div>
-
-      <div className="recipe-info">
-        <h2>{recipe.nama}</h2>
-        <p>{recipe.deskripsi}</p>
-
-        <h3>Bahan-bahan:</h3>
-        <ul>
-          {recipe.bahan.map((item, index) => (
-            <li key={index}>{item}</li>
+    <div className="card">
+      <img src={imageUrl} alt={nama} />
+      <div className="card-content">
+        <h2>{nama}</h2>
+        <p>{deskripsi}</p>
+        <div className="bahan-container">
+          {bahan.map((item, index) => (
+            <span className="bahan" key={index}>
+              {item}
+            </span>
           ))}
-        </ul>
+        </div>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default RecipeCard
+export default RecipeCard;
